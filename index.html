@@ -1215,6 +1215,170 @@
     #events .event-host { font-size: 10.5px; letter-spacing: .6px; }
   }
 
+
+  /* Past events gallery */
+  #gallery {
+    position: relative;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 0%, rgba(255, 139, 20, .12), transparent 75%),
+      radial-gradient(ellipse 40% 60% at 100% 60%, rgba(12, 57, 115, .22), transparent 75%),
+      linear-gradient(180deg, #050404, #0a0806 50%, #030304);
+    color: #f5eada;
+  }
+  #gallery::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent 5%, rgba(255, 190, 62, .42) 50%, transparent 95%);
+    pointer-events: none;
+  }
+  #gallery .section-head { max-width: 900px; }
+  #gallery .section-title, #gallery .intro { text-wrap: balance; }
+  #gallery p { color: #f0e5d4; }
+  main > section#gallery .kicker { color: #ffca36; }
+  #gallery .gallery-empty {
+    position: relative; max-width: 760px; margin: 0 auto;
+    padding: 48px 30px 44px; text-align: center;
+    background:
+      radial-gradient(ellipse 90% 65% at 50% 0%, rgba(255, 151, 30, .11), transparent 100%),
+      linear-gradient(180deg, #13100c 0%, #09090a 100%);
+    border: 1px solid rgba(255, 195, 70, .52);
+    border-radius: 6px;
+    box-shadow: 0 20px 45px -24px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 230, 160, .06);
+  }
+  #gallery .gallery-empty::before {
+    content: ""; position: absolute; inset: 7px; pointer-events: none;
+    border: 1px solid rgba(230, 194, 122, .14); border-radius: 3px;
+  }
+  #gallery .gallery-icons { display: flex; justify-content: center; align-items: center; gap: 18px; margin-bottom: 22px; }
+  #gallery .gallery-icons span {
+    display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%;
+    border: 1px solid rgba(255, 195, 70, .65); background: rgba(255, 194, 54, .06); color: #ffd34f;
+  }
+  #gallery .gallery-icons svg { width: 28px; height: 28px; }
+  #gallery .gallery-empty .gallery-empty-title {
+    margin: 0 0 8px; font-family: var(--serif); font-size: 30px; line-height: 1.2;
+    color: #fff4df; text-wrap: balance;
+  }
+  #gallery .gallery-empty .gallery-empty-note { margin: 0; font-size: 17px; line-height: 1.6; color: #e9dcc8; }
+  #gallery .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+  #gallery .gallery-grid:not(:has(.gallery-item)) { display: none; }
+  /* The empty message hides automatically when gallery items are added */
+  #gallery .gallery-grid:has(.gallery-item) + .gallery-empty { display: none; }
+  #gallery .gallery-item {
+    margin: 0; min-width: 0; padding: 10px; display: flex; flex-direction: column; overflow: hidden;
+    background: linear-gradient(180deg, #13100c 0%, #09090a 100%);
+    border: 1px solid rgba(255, 195, 70, .52); border-radius: 6px;
+    box-shadow: 0 20px 45px -24px rgba(0, 0, 0, .95);
+    transition: border-color .2s, box-shadow .2s;
+  }
+  #gallery .gallery-photo {
+    flex: 1; min-height: 0; display: block; position: relative; overflow: hidden;
+    border-radius: 3px; cursor: zoom-in;
+    background: radial-gradient(ellipse at 50% 45%, #1c140c, #050505 75%);
+  }
+  #gallery .gallery-photo img {
+    display: block; width: 100%; height: auto; aspect-ratio: 4 / 3;
+    object-fit: contain; transition: transform .3s;
+  }
+  #gallery .gallery-photo::after {
+    content: ""; position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px;
+    border: 1px solid rgba(255, 195, 70, .7); border-radius: 50%;
+    background: rgba(5, 5, 6, .85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd34f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / 17px no-repeat;
+    pointer-events: none;
+  }
+  #gallery .gallery-item > video {
+    display: block; width: 100%; height: auto; aspect-ratio: 4 / 3;
+    object-fit: contain; background: #000; border-radius: 3px; margin: auto 0;
+  }
+  #gallery .gallery-embed {
+    position: relative; width: 100%; aspect-ratio: 4 / 3; display: flex; align-items: center;
+    background: #000; border-radius: 3px; overflow: hidden; margin: auto 0;
+  }
+  #gallery .gallery-embed iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }
+  #gallery figcaption {
+    padding: 12px 6px 3px; text-align: center;
+    font-family: var(--serif); font-size: 20px; line-height: 1.3; color: #ffd34f;
+    overflow-wrap: anywhere;
+  }
+  @media (hover: hover) {
+    #gallery .gallery-item:hover { border-color: rgba(255, 210, 90, .85); box-shadow: 0 20px 45px -24px rgba(0, 0, 0, .95), 0 0 28px -8px rgba(255, 125, 25, .22); }
+    #gallery .gallery-photo:hover img { transform: scale(1.025); }
+  }
+  dialog.gallery-lightbox {
+    width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 64px 20px 20px;
+    border: 0; background: rgba(3, 3, 4, .96); color: #fff4df;
+  }
+  dialog.gallery-lightbox[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  dialog.gallery-lightbox::backdrop { background: rgba(0, 0, 0, .85); }
+  dialog.gallery-lightbox figure { margin: 0; display: flex; flex-direction: column; align-items: center; max-width: 100%; min-height: 0; }
+  dialog.gallery-lightbox img {
+    display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 150px);
+    max-height: calc(100dvh - 150px); object-fit: contain;
+    border: 1px solid rgba(255, 195, 70, .55);
+  }
+  dialog.gallery-lightbox figcaption { margin-top: 12px; text-align: center; font-family: var(--serif); font-size: 21px; line-height: 1.3; color: #ffd34f; }
+  dialog.gallery-lightbox figcaption:empty { display: none; }
+  dialog.gallery-lightbox .gallery-lightbox-close {
+    position: absolute; top: 14px; right: 16px; display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 14px; border: 1px solid #ffca36; border-radius: 6px;
+    background: #13100c; color: #ffdf78; font: 700 15px/1.3 var(--sans); cursor: pointer;
+  }
+  dialog.gallery-lightbox .gallery-lightbox-close:hover { background: #ffca36; color: #21150b; }
+  html.gallery-lock { overflow: hidden; }
+
+  @media (max-width: 960px) {
+    #gallery .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    #gallery .section-head { margin-bottom: 36px; }
+  }
+  @media (max-width: 560px) {
+    #gallery { padding: 60px 0; }
+    #gallery .gallery-grid { grid-template-columns: minmax(0, 1fr); max-width: 440px; margin: 0 auto; gap: 20px; }
+    #gallery .kicker { letter-spacing: 2.5px; }
+    #gallery .gallery-empty { padding: 36px 20px 32px; }
+    #gallery .gallery-icons span { width: 52px; height: 52px; }
+    #gallery .gallery-icons svg { width: 24px; height: 24px; }
+    #gallery .gallery-empty .gallery-empty-title { font-size: 26px; }
+    #gallery .gallery-empty .gallery-empty-note { font-size: 16px; }
+    dialog.gallery-lightbox { padding: 60px 12px 16px; }
+  }
+
+  /* Fit the additional Gallery link in the desktop menu */
+  @media (min-width: 901px) and (max-width: 1180px) {
+    header .nav { gap: 12px; }
+    header .brand { gap: 9px; }
+    header .brand .mark { width: 36px; height: 36px; }
+    header .brand .name strong { font-size: 14px; letter-spacing: .3px; }
+    header .nav nav ul { gap: 0; }
+    header .nav nav a { padding: 10px 5px; font-size: 11.5px; letter-spacing: .5px; }
+    header .nav nav a::after { left: 5px; right: 5px; }
+  }
+  @media (min-width: 1181px) {
+    header .nav { gap: 18px; }
+    header .brand { flex: none; }
+    header .brand .name strong { white-space: nowrap; }
+    header .nav nav ul { gap: 2px; }
+    header .nav nav a { padding: 10px 9px; font-size: 13px; letter-spacing: 1px; white-space: nowrap; }
+    header .nav nav a::after { left: 9px; right: 9px; }
+  }
+
+  @media (max-width: 560px) {
+    #gallery .gallery-title-break { display: block; font-size: 0; line-height: 0; }
+    #gallery .gallery-title-rest { display: block; }
+  }
+  /* Portrait layout for the ministry photos and videos */
+  #gallery .gallery-photo { display: flex; }
+  #gallery .gallery-photo img { aspect-ratio: 3 / 4; height: 100%; object-fit: cover; }
+  #gallery .gallery-item > video { aspect-ratio: 9 / 14; object-fit: contain; height: auto; flex: 1 1 auto; margin: 0; background: #030304; }
+  #gallery .gallery-embed { aspect-ratio: 3 / 4; flex: 1; margin: 0; }
+  #gallery .gallery-video + .gallery-item:not(.gallery-video) { grid-column-start: 1; }
+  @media (max-width: 560px) {
+    #gallery .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; gap: 12px; }
+    #gallery .gallery-item { padding: 6px; }
+    #gallery .gallery-video,
+    #gallery .gallery-item:has(.gallery-embed) { grid-column: 1 / -1; }
+    #gallery .gallery-item > video { height: auto; aspect-ratio: 4 / 5; }
+    #gallery .gallery-photo::after { width: 26px; height: 26px; right: 6px; bottom: 6px; background-size: 13px; }
+  }
+  #gallery .gallery-photo img.gallery-tall { object-fit: contain; }
 </style>
 </head>
 <body>
@@ -1236,6 +1400,7 @@
         <li><a href="#focus">Our Focus</a></li>
         <li><a href="#welcome">Welcome</a></li>
         <li><a href="#events">Events</a></li>
+        <li><a href="#gallery">Gallery</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#merch">Merchandise</a></li>
         <li><a href="#connect">Connect</a></li>
@@ -1379,6 +1544,140 @@
     </div>
   </section>
 
+  <section id="gallery" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Remembering His Goodness</p>
+        <h2 class="section-title" id="gallery-title" aria-label="Past Events — Photos &amp; Videos">Past Events<span class="gallery-title-break"> — </span><span class="gallery-title-rest">Photos &amp; Videos</span></h2>
+        <div class="ornament" aria-hidden="true"><span>✦</span></div>
+        <p class="intro">Look back with us on the moments we have shared and give God the glory for all He has done.</p>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- GALLERY ITEMS START: add new items below this comment and above GALLERY ITEMS END. -->
+        <!-- HIGHLIGHT VIDEO GOES HERE: insert the upcoming highlight clip directly below this comment, before video 1. -->
+
+        <figure class="gallery-item gallery-video">
+          <video controls preload="none" playsinline poster="gallery/video-01-poster.jpg" aria-label="Ministry video 1">
+            <source src="gallery/video-01.mp4" type="video/mp4">
+            Your browser does not support this video. <a href="gallery/video-01.mp4">Download the video</a>.
+          </video>
+        </figure>
+        <figure class="gallery-item gallery-video">
+          <video controls preload="none" playsinline poster="gallery/video-02-poster.jpg" aria-label="Ministry video 2">
+            <source src="gallery/video-02.mp4" type="video/mp4">
+            Your browser does not support this video. <a href="gallery/video-02.mp4">Download the video</a>.
+          </video>
+        </figure>
+        <figure class="gallery-item gallery-video">
+          <video controls preload="none" playsinline poster="gallery/video-03-poster.jpg" aria-label="Ministry video 3">
+            <source src="gallery/video-03.mp4" type="video/mp4">
+            Your browser does not support this video. <a href="gallery/video-03.mp4">Download the video</a>.
+          </video>
+        </figure>
+
+        <!-- PHOTOS START -->
+        <figure class="gallery-item">
+          <a class="gallery-photo" href="gallery/photo-01.jpg"><img class="gallery-tall" src="gallery/thumbs/photo-01.jpg" alt="People gathered outdoors beside a sidewalk" width="338" height="600" loading="lazy" decoding="async"></a>
+        </figure>
+        <figure class="gallery-item">
+          <a class="gallery-photo" href="gallery/photo-02.jpg"><img src="gallery/thumbs/photo-02.jpg" alt="A person walking along a sidewalk outdoors" width="450" height="600" loading="lazy" decoding="async"></a>
+        </figure>
+        <figure class="gallery-item">
+          <a class="gallery-photo" href="gallery/photo-03.jpg"><img src="gallery/thumbs/photo-03.jpg" alt="People worshipping with raised hands indoors" width="450" height="600" loading="lazy" decoding="async"></a>
+        </figure>
+        <figure class="gallery-item">
+          <a class="gallery-photo" href="gallery/photo-04.jpg"><img class="gallery-tall" src="gallery/thumbs/photo-04.jpg" alt="Two people standing together outdoors" width="277" height="600" loading="lazy" decoding="async"></a>
+        </figure>
+        <figure class="gallery-item">
+          <a class="gallery-photo" href="gallery/photo-05.jpg"><img src="gallery/thumbs/photo-05.jpg" alt="A brick church building under a blue sky" width="450" height="600" loading="lazy" decoding="async"></a>
+        </figure>
+        <figure class="gallery-item">
+          <a class="gallery-photo" href="gallery/photo-06.jpg"><img src="gallery/thumbs/photo-06.jpg" alt="People gathered outdoors on a sunny day" width="450" height="600" loading="lazy" decoding="async"></a>
+        </figure>
+        <figure class="gallery-item">
+          <a class="gallery-photo" href="gallery/photo-07.jpg"><img src="gallery/thumbs/photo-07.jpg" alt="A person outdoors beside a church building" width="450" height="600" loading="lazy" decoding="async"></a>
+        </figure>
+        <figure class="gallery-item">
+          <a class="gallery-photo" href="gallery/photo-08.jpg"><img src="gallery/thumbs/photo-08.jpg" alt="A collage of photos from an outdoor gathering" width="400" height="600" loading="lazy" decoding="async"></a>
+        </figure>
+        <figure class="gallery-item">
+          <a class="gallery-photo" href="gallery/photo-09.jpg"><img src="gallery/thumbs/photo-09.jpg" alt="Three people seated under a park pavilion" width="450" height="600" loading="lazy" decoding="async"></a>
+        </figure>
+        <figure class="gallery-item">
+          <a class="gallery-photo" href="gallery/photo-10.jpg"><img src="gallery/thumbs/photo-10.jpg" alt="People seated together at a park pavilion" width="450" height="600" loading="lazy" decoding="async"></a>
+        </figure>
+        <figure class="gallery-item">
+          <a class="gallery-photo" href="gallery/photo-11.jpg"><img src="gallery/thumbs/photo-11.jpg" alt="Two people standing outdoors near trees" width="450" height="600" loading="lazy" decoding="async"></a>
+        </figure>
+        <figure class="gallery-item">
+          <a class="gallery-photo" href="gallery/photo-12.jpg"><img src="gallery/thumbs/photo-12.jpg" alt="Two people taking a photo together under a pavilion" width="450" height="600" loading="lazy" decoding="async"></a>
+        </figure>
+        <figure class="gallery-item">
+          <a class="gallery-photo" href="gallery/photo-13.jpg"><img src="gallery/thumbs/photo-13.jpg" alt="A person holding a microphone under a park pavilion" width="450" height="600" loading="lazy" decoding="async"></a>
+        </figure>
+
+
+        <!-- GALLERY ITEMS END -->
+
+        <!--
+        HOW TO ADD A PHOTO OR VIDEO
+        1. Upload photos and MP4 videos to the gallery/ folder in the repository.
+           Use simple lowercase file names without spaces, such as gallery/revival-01.jpg.
+           GitHub's website accepts files up to 25 MB each. Put longer videos on YouTube or Facebook and embed them.
+        2. Copy one template below, without the opening and closing comment lines,
+           and paste it between GALLERY ITEMS START and GALLERY ITEMS END.
+        3. Replace the file names and descriptions. For a photo, the link goes to the larger image; the img src may optionally use a smaller thumbnail in gallery/thumbs/.  The figcaption line (event name and date) is optional; remove it if not needed.
+        4. The "coming soon" message hides automatically once the first item is added.
+        -->
+
+        <!-- PHOTO TEMPLATE
+          <figure class="gallery-item">
+            <a class="gallery-photo" href="gallery/photo-1.jpg"><img src="gallery/photo-1.jpg" alt="Describe the photo" loading="lazy"></a>
+            <figcaption>Event name | Date</figcaption>
+          </figure>
+        -->
+
+        <!-- MP4 VIDEO TEMPLATE (the poster image is optional; remove poster="..." if there is no cover image)
+          <figure class="gallery-item">
+            <video controls preload="none" playsinline poster="gallery/video-1-cover.jpg" aria-label="Describe the video">
+              <source src="gallery/video-1.mp4" type="video/mp4">
+              Your browser does not support this video. <a href="gallery/video-1.mp4">Download the video</a>.
+            </video>
+            <figcaption>Event name | Date</figcaption>
+          </figure>
+        -->
+
+        <!-- YOUTUBE EMBED TEMPLATE (replace VIDEO_ID with the code after watch?v= in the YouTube link)
+          <figure class="gallery-item">
+            <div class="gallery-embed">
+              <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Describe the video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <figcaption>Event name | Date</figcaption>
+          </figure>
+        -->
+
+        <!-- FACEBOOK EMBED TEMPLATE (use the src link from Facebook's Share, then Embed option; write any & in that link as &amp;)
+          <figure class="gallery-item">
+            <div class="gallery-embed">
+              <iframe src="https://www.facebook.com/plugins/video.php?href=ENCODED_FACEBOOK_VIDEO_URL&amp;show_text=false" title="Describe the video" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <figcaption>Event name | Date</figcaption>
+          </figure>
+        -->
+      </div>
+
+      <div class="gallery-empty" id="gallery-empty">
+        <div class="gallery-icons" aria-hidden="true">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5-8 9"/></svg></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg></span>
+        </div>
+        <p class="gallery-empty-title">Photos and videos from our revivals are coming soon.</p>
+        <p class="gallery-empty-note">Thank you for walking this journey with us. We look forward to sharing these blessings here.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="about" aria-labelledby="about-title">
     <div class="wrap">
       <div class="section-head">
@@ -1486,5 +1785,79 @@
     <p>Warren, Ohio &middot; Salvation, Deliverance, and Healing</p>
   </div>
 </footer>
+
+<dialog class="gallery-lightbox" id="gallery-lightbox" aria-label="Full-size photo">
+  <button type="button" class="gallery-lightbox-close">Close <span aria-hidden="true">✕</span></button>
+  <figure>
+    <img id="gallery-lightbox-image" alt="">
+    <figcaption id="gallery-lightbox-caption"></figcaption>
+  </figure>
+</dialog>
+<script>
+(function () {
+  var grid = document.getElementById("gallery-grid");
+  var empty = document.getElementById("gallery-empty");
+  var lightbox = document.getElementById("gallery-lightbox");
+  if (!grid || !empty) return;
+  if (grid.querySelector(".gallery-item")) empty.style.display = "none";
+  if (!lightbox || typeof lightbox.showModal !== "function") return;
+
+  var image = document.getElementById("gallery-lightbox-image");
+  var caption = document.getElementById("gallery-lightbox-caption");
+  var closeButton = lightbox.querySelector(".gallery-lightbox-close");
+  var previousFocus = null;
+
+  function closeLightbox() {
+    if (lightbox.open) lightbox.close();
+  }
+
+  grid.addEventListener("play", function (event) {
+    grid.querySelectorAll("video").forEach(function (video) {
+      if (video !== event.target) video.pause();
+    });
+  }, true);
+
+  grid.addEventListener("click", function (event) {
+    var link = event.target.closest("a.gallery-photo");
+    if (!link || !grid.contains(link)) return;
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    var thumb = link.querySelector("img");
+    var item = link.closest(".gallery-item");
+    var itemCaption = item ? item.querySelector("figcaption") : null;
+    previousFocus = link;
+    image.src = link.getAttribute("href");
+    image.alt = thumb ? thumb.alt : "";
+    caption.textContent = itemCaption ? itemCaption.textContent : "";
+    grid.querySelectorAll("video").forEach(function (video) { video.pause(); });
+    lightbox.showModal();
+    document.documentElement.classList.add("gallery-lock");
+    closeButton.focus();
+  });
+
+  closeButton.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", function (event) {
+    if (event.target === lightbox || event.target.tagName === "FIGURE") closeLightbox();
+  });
+  document.addEventListener("keydown", function (event) {
+    if ((event.key === "Escape" || event.key === "Esc") && lightbox.open) {
+      event.preventDefault();
+      closeLightbox();
+    }
+  });
+  lightbox.addEventListener("close", function () {
+    document.documentElement.classList.remove("gallery-lock");
+    image.removeAttribute("src");
+    if (previousFocus) previousFocus.focus();
+  });
+
+  var menuToggle = document.getElementById("menu-toggle");
+  if (menuToggle) {
+    document.querySelectorAll('header nav a[href="#gallery"]').forEach(function (link) {
+      link.addEventListener("click", function () { menuToggle.checked = false; });
+    });
+  }
+})();
+</script>
 </body>
 </html>
