@@ -841,6 +841,238 @@
     }
   }
 
+  /* Site-wide theme matching the approved banner */
+  html { color-scheme: dark; }
+  body { background: #030304; color: #f5eada; }
+  main > section:not(.hero), footer { color: #f5eada; }
+  main > section:not(.hero) ::selection, footer ::selection { background: #ffca36; color: #21150b; }
+
+  .hero .pillars {
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(255, 145, 20, .10), transparent 70%),
+      linear-gradient(180deg, #090705, #030304);
+    border-top: 1px solid rgba(255, 190, 62, .55);
+    box-shadow: inset 0 -1px 0 rgba(255, 190, 62, .30);
+  }
+  .hero .pillars li { color: #ffd34f; text-shadow: 0 0 16px rgba(255, 160, 25, .25); }
+  .hero .pillars li + li::before { color: #f5ad1c; }
+
+  #focus {
+    background:
+      radial-gradient(ellipse 65% 40% at 50% 0%, rgba(255, 139, 20, .13), transparent 75%),
+      radial-gradient(ellipse 40% 55% at 100% 75%, rgba(13, 60, 120, .22), transparent 75%),
+      radial-gradient(ellipse 40% 50% at 0% 90%, rgba(255, 115, 10, .07), transparent 75%),
+      #030304;
+  }
+  #welcome {
+    background:
+      radial-gradient(ellipse 50% 75% at 85% 45%, rgba(255, 137, 18, .16), transparent 75%),
+      radial-gradient(ellipse 45% 80% at 0% 20%, rgba(12, 57, 115, .25), transparent 75%),
+      linear-gradient(180deg, #050404, #0b0805 50%, #050404);
+    color: #f5eada;
+  }
+  #about {
+    background:
+      radial-gradient(ellipse 45% 70% at 25% 65%, rgba(255, 132, 16, .13), transparent 75%),
+      radial-gradient(ellipse 40% 70% at 100% 40%, rgba(12, 57, 115, .20), transparent 75%),
+      #030304;
+  }
+  #merch {
+    background:
+      radial-gradient(ellipse 60% 35% at 50% 0%, rgba(255, 139, 20, .13), transparent 75%),
+      radial-gradient(ellipse 40% 55% at 100% 55%, rgba(12, 57, 115, .23), transparent 75%),
+      radial-gradient(ellipse 40% 55% at 0% 60%, rgba(255, 115, 10, .08), transparent 75%),
+      linear-gradient(180deg, #050404, #0a0806 50%, #050404);
+    border-top: 0;
+    border-bottom: 0;
+  }
+  #connect {
+    background:
+      radial-gradient(ellipse 60% 60% at 50% 100%, rgba(255, 139, 20, .14), transparent 75%),
+      radial-gradient(ellipse 40% 70% at 0% 30%, rgba(12, 57, 115, .22), transparent 75%),
+      #030304;
+    color: #f5eada;
+  }
+  #welcome::before, #about::before, #merch::before, #connect::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 5%, rgba(255, 190, 62, .42) 50%, transparent 95%);
+    pointer-events: none;
+  }
+
+  main > section:not(.hero) .section-title {
+    color: #ffcf3e;
+    background: linear-gradient(180deg, #fff0a6 0%, #ffdb5c 35%, #ffc22e 65%, #f9a91e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 12px rgba(255, 145, 15, .22));
+    padding-bottom: .10em;
+    margin-bottom: -.10em;
+  }
+  main > section:not(.hero) .kicker { color: #ffca36; }
+  main > section:not(.hero) .intro { color: #f1e5d2; }
+  main > section:not(.hero) .ornament, footer .ornament { color: #ffca36; }
+  main > section:not(.hero) .ornament::before, footer .ornament::before {
+    background: linear-gradient(90deg, transparent, #e9a622);
+  }
+  main > section:not(.hero) .ornament::after, footer .ornament::after {
+    background: linear-gradient(90deg, #e9a622, transparent);
+  }
+
+  #focus .card, #welcome .verse, #merch .product, #connect .item {
+    background:
+      radial-gradient(ellipse 90% 35% at 50% 0%, rgba(255, 151, 30, .11), transparent 100%),
+      linear-gradient(180deg, #13100c 0%, #09090a 100%);
+    border: 1px solid rgba(255, 195, 70, .52);
+    border-radius: 6px;
+    box-shadow: 0 20px 45px -24px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 230, 160, .06);
+    transition: border-color .2s, box-shadow .2s;
+  }
+  #focus .card::before {
+    background: linear-gradient(90deg, rgba(233, 155, 18, .25), #ffd34f 50%, rgba(233, 155, 18, .25));
+    height: 3px;
+  }
+  #focus .card::after, #welcome .verse::before, #connect .item::before {
+    border-color: rgba(255, 202, 54, .17);
+  }
+  #focus .icon, #connect .ico {
+    background: radial-gradient(circle at 40% 30%, #3c260d, #100c08 75%);
+    border-color: #ffca36;
+    box-shadow: 0 0 0 5px rgba(255, 202, 54, .08), 0 0 24px rgba(255, 153, 20, .18);
+  }
+  #focus .icon svg *, #connect .ico svg *, #about .monogram .cross * { stroke: #ffd34f; }
+  #focus .card h3, #about .leader .text h3, #merch .product h3 {
+    color: #ffcf42;
+    text-shadow: 0 0 18px rgba(255, 153, 20, .15);
+  }
+  #focus .card p { color: #f0e5d4; }
+  #focus .card blockquote { color: #fff4df; }
+  #focus .card blockquote::before { background: #e9a622; }
+  #focus .card blockquote cite, #welcome .verse cite { color: #ffca36; }
+
+  #welcome p { color: #f1e5d2; }
+  #welcome p.kicker { color: #ffca36; }
+  #welcome .verse { border-radius: 6px; }
+  #welcome .verse .quote-mark {
+    background: transparent;
+    color: #ffd34f;
+    top: 23px;
+  }
+  #welcome .verse::after {
+    content: "";
+    position: absolute;
+    top: -1px; left: 50%;
+    width: 76px; height: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, #ffd34f, transparent);
+  }
+  #welcome .verse blockquote { color: #fff4df; }
+
+  #about .monogram {
+    background:
+      radial-gradient(ellipse at 50% 35%, rgba(255, 145, 20, .25), transparent 58%),
+      radial-gradient(ellipse at 100% 100%, rgba(12, 65, 130, .32), transparent 60%),
+      linear-gradient(170deg, #15100a, #050506);
+    border-color: rgba(255, 202, 54, .75);
+    box-shadow: 0 0 50px -12px rgba(255, 145, 20, .25), 0 24px 50px -24px #000;
+    color: #ffe49a;
+  }
+  #about .monogram::before { border-color: rgba(255, 202, 54, .38); }
+  #about .monogram .letters {
+    background: linear-gradient(180deg, #fff0a6 0%, #ffd342 45%, #f5ad1c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: drop-shadow(0 0 12px rgba(255, 153, 20, .25));
+  }
+  #about .monogram .rule { color: #ffca36; }
+  #about .monogram .where { color: #ffd775; }
+  #about .leader .text p { color: #f1e5d2; }
+  #about .leader .text .role { color: #ffca36; }
+
+  #merch .product figure {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 22px;
+    background:
+      radial-gradient(ellipse at 50% 45%, rgba(255, 145, 20, .13), transparent 65%),
+      radial-gradient(ellipse at 95% 90%, rgba(12, 60, 120, .25), transparent 60%),
+      #030304;
+    border-bottom: 1px solid rgba(255, 195, 70, .28);
+  }
+  #merch .product .art {
+    width: 100%;
+    border-color: rgba(255, 202, 54, .48);
+    background: #030304;
+  }
+  #merch .product .art img { border-color: rgba(255, 202, 54, .12); }
+  #merch .product .tag {
+    color: #ffd65c;
+    border-color: rgba(255, 202, 54, .55);
+    background: rgba(255, 180, 30, .08);
+  }
+  #merch .product .body p, #merch .product .order small, #merch .merch-note { color: #f0e5d4; }
+  #merch .merch-note a { color: #ffd34f; text-decoration: underline; text-underline-offset: 4px; }
+  #merch .btn-wine {
+    background: linear-gradient(180deg, #ffe477 0%, #ffca36 52%, #f5ad1c 100%);
+    color: #21150b;
+    border: 1px solid #ffe38a;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .4);
+  }
+  #merch .btn-wine:hover {
+    background: linear-gradient(180deg, #fff0a6 0%, #ffda68 52%, #ffc13f 100%);
+    color: #120b05;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .4), 0 0 18px rgba(255, 190, 50, .25);
+  }
+
+  #connect .item { color: #f5eada; }
+  #connect .item .label { color: #ffca36; }
+  #connect .item a, #connect .item a:hover { color: #fff0b5; }
+  #connect .item a { border-bottom-color: rgba(255, 202, 54, .8); }
+  #connect .item a:hover { color: #ffca36; }
+
+  @media (hover: hover) {
+    #focus .card:hover, #merch .product:hover, #connect .item:hover {
+      border-color: rgba(255, 210, 90, .85);
+      box-shadow: 0 20px 45px -24px rgba(0, 0, 0, .95), 0 0 28px -8px rgba(255, 165, 25, .25);
+    }
+  }
+  main > section:not(.hero) :focus-visible { outline-color: #ffe477; }
+
+  footer {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255, 139, 20, .10), transparent 70%),
+      #000;
+    color: #e9dcc8;
+    border-image: linear-gradient(90deg, transparent, #c87e10 12%, #ffd34f 50%, #c87e10 88%, transparent) 1;
+  }
+  footer .fname { color: #ffd34f; }
+
+  @media (min-width: 761px) {
+    #merch .product figure { min-height: 550px; }
+    #merch .product .art { align-self: center; margin-inline: auto; }
+  }
+  #merch .merch-note { max-width: 900px; }
+  #merch .merch-note a { white-space: nowrap; }
+  #merch .product h3 { text-wrap: balance; }
+  @media (max-width: 760px) {
+    #focus .card blockquote { margin-top: 6px; }
+  }
+  @media (max-width: 360px) {
+    .hero .pillars li { letter-spacing: .6px; font-size: 11px; padding-inline: 2px; }
+  }
+  @media (forced-colors: active) {
+    main > section:not(.hero) .section-title {
+      background: none;
+      -webkit-text-fill-color: currentColor;
+      color: CanvasText;
+      filter: none;
+    }
+  }
+
 </style>
 </head>
 <body>
