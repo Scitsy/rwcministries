@@ -653,7 +653,7 @@
   /* Hero background: two artworks */
   .hero {
     isolation: isolate;
-    background: #030304;
+    background: linear-gradient(180deg, #8B0000 0%, #760000 48%, #5a0000 100%);
     padding-top: 48px;
   }
   .hero::before, .hero .hero-frame { display: none; }
@@ -663,9 +663,7 @@
     z-index: -1;
     overflow: hidden;
     background:
-      radial-gradient(ellipse at 15% 45%, rgba(90, 40, 5, .22), transparent 55%),
-      radial-gradient(ellipse at 85% 40%, rgba(5, 25, 52, .55), transparent 60%),
-      #030304;
+      linear-gradient(180deg, #8B0000 0%, #760000 48%, #5a0000 100%);
     pointer-events: none;
   }
   .hero-background::before {
@@ -673,8 +671,8 @@
     position: absolute;
     inset: -40px;
     background:
-      url("banner-lion-cross.png") left center / 35% auto no-repeat,
-      url("banner-crossed-fists.png") right center / 35% auto no-repeat;
+      url("banner-lion-cross-red.png") left center / 35% auto no-repeat,
+      url("banner-crossed-fists-red.png") right center / 35% auto no-repeat;
     filter: blur(45px);
     opacity: .22;
   }
@@ -683,7 +681,7 @@
     top: calc(50% - 25px);
     height: auto;
     transform: translateY(-50%);
-    mix-blend-mode: lighten;
+    mix-blend-mode: normal;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 3%, #000 86%, transparent 100%);
     mask-image: linear-gradient(to bottom, transparent 0%, #000 3%, #000 86%, transparent 100%);
   }
@@ -702,8 +700,8 @@
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(to bottom, transparent 82%, rgba(3,3,4,.8) 100%),
-      linear-gradient(to right, transparent 0%, transparent 32%, rgba(3,3,4,.7) 35%, rgba(3,3,4,.88) 39%, rgba(3,3,4,.88) 61%, rgba(3,3,4,.7) 65%, transparent 68%, transparent 100%);
+      linear-gradient(to bottom, transparent 82%, rgba(90,0,0,.65) 100%),
+      linear-gradient(to right, transparent 0%, transparent 32%, rgba(95,0,0,.55) 35%, rgba(95,0,0,.78) 39%, rgba(95,0,0,.78) 61%, rgba(95,0,0,.55) 65%, transparent 68%, transparent 100%);
   }
   .hero .wrap {
     z-index: 1;
@@ -734,8 +732,8 @@
     .hero-background .banner-fists { right: calc((100% - 1600px) / 2); }
     .hero-background::after {
       background:
-        linear-gradient(to bottom, transparent 82%, rgba(3,3,4,.8) 100%),
-        radial-gradient(ellipse 330px 65% at 50% 48%, rgba(3,3,4,.9) 0%, rgba(3,3,4,.82) 65%, transparent 100%);
+        linear-gradient(to bottom, transparent 82%, rgba(90,0,0,.65) 100%),
+        radial-gradient(ellipse 330px 65% at 50% 48%, rgba(95,0,0,.82) 0%, rgba(95,0,0,.72) 65%, transparent 100%);
     }
   }
 
@@ -776,9 +774,9 @@
       background: linear-gradient(to bottom,
         transparent 0,
         transparent calc(var(--lion-w) * 1.24),
-        rgba(3,3,4,.75) calc(var(--lion-w) * 1.36),
-        rgba(3,3,4,.92) calc(var(--lion-w) * 1.6),
-        rgba(3,3,4,.88) 100%);
+        rgba(95,0,0,.65) calc(var(--lion-w) * 1.36),
+        rgba(90,0,0,.82) calc(var(--lion-w) * 1.6),
+        rgba(90,0,0,.82) 100%);
     }
     .hero .wrap {
       width: min(720px, calc(100% - 36px));
@@ -1247,8 +1245,8 @@
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-background">
-      <img class="banner-lion" src="banner-lion-cross.png" width="533" height="800" alt="Glowing fiery cross with Jesus in profile beside the Lion of Judah, and a person standing before a sunrise, with scripture from Revelation 5:5 and Joshua 1:9 on a black background with orange and blue sparks" fetchpriority="high">
-      <img class="banner-fists" src="banner-crossed-fists.png" width="516" height="640" alt="Running with Christ Ministries in fiery gold lettering above two crossed fists, surrounded by blue smoke on a black background" fetchpriority="high">
+      <img class="banner-lion" src="banner-lion-cross-red.png" width="533" height="800" alt="Glowing fiery cross with Jesus in profile beside the Lion of Judah, and a person standing before a sunrise, with scripture from Revelation 5:5 and Joshua 1:9 on a black background with orange and blue sparks" fetchpriority="high">
+      <img class="banner-fists" src="banner-crossed-fists-red.png" width="516" height="640" alt="Running with Christ Ministries in fiery gold lettering above two crossed fists, surrounded by blue smoke on a black background" fetchpriority="high">
     </div>
     <div class="hero-frame" aria-hidden="true"></div>
     <div class="wrap">
