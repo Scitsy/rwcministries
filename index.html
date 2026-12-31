@@ -1073,6 +1073,148 @@
     }
   }
 
+
+  /* Upcoming events */
+  #events {
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 0%, rgba(255, 139, 20, .14), transparent 75%),
+      radial-gradient(ellipse 40% 60% at 0% 60%, rgba(12, 57, 115, .23), transparent 75%),
+      linear-gradient(180deg, #050404, #0a0806 50%, #050404);
+    color: #f5eada;
+  }
+  #events::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 5%, rgba(255, 190, 62, .42) 50%, transparent 95%);
+    pointer-events: none;
+  }
+  #events .event-card {
+    display: grid;
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    gap: 44px;
+    align-items: center;
+    padding: 28px 40px 28px 28px;
+    background:
+      radial-gradient(ellipse 90% 35% at 50% 0%, rgba(255, 151, 30, .11), transparent 100%),
+      linear-gradient(180deg, #13100c 0%, #09090a 100%);
+    border: 1px solid rgba(255, 195, 70, .52);
+    border-radius: 6px;
+    box-shadow: 0 20px 45px -24px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 230, 160, .06);
+  }
+  #events .event-flyer { margin: 0; min-width: 0; text-align: center; }
+  #events .event-flyer-link { display: block; border-radius: 4px; overflow: hidden; border: 1px solid rgba(255, 195, 70, .45); }
+  #events .event-flyer img { width: 100%; height: auto; transition: transform .3s; }
+  #events .event-flyer figcaption { margin-top: 10px; font-size: 14px; line-height: 1.4; }
+  #events .event-flyer figcaption, #events .event-flyer figcaption a { color: #ffd34f; }
+  #events .event-flyer figcaption a { text-underline-offset: 4px; }
+  #events p { color: #f0e5d4; }
+  #events .event-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  #events .event-host {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #ffca36;
+    line-height: 1.5;
+  }
+  #events .event-free {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 202, 54, .8);
+    background: rgba(255, 190, 40, .10);
+    color: #ffe49a;
+    font: 700 13px/1.4 var(--sans);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  #events h3 {
+    margin: 0 0 8px;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(42px, 4.8vw, 62px);
+    line-height: 1.02;
+    color: #ffcf42;
+    text-shadow: 0 0 18px rgba(255, 153, 20, .15);
+    text-wrap: balance;
+  }
+  #events .event-subtitle { margin: 0 0 26px; font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1.25; }
+  #events .event-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 24px;
+    margin: 0;
+    padding: 24px 0;
+    border-top: 1px solid rgba(255, 195, 70, .30);
+    border-bottom: 1px solid rgba(255, 195, 70, .30);
+  }
+  #events dt {
+    margin: 0 0 5px;
+    font-family: var(--display);
+    font-size: 12px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #ffca36;
+  }
+  #events dd { margin: 0; font-size: 18px; line-height: 1.45; color: #fff4df; }
+  #events .event-place { grid-column: 1 / -1; }
+  #events .event-place-row { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
+  #events .event-map {
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 999px;
+    text-decoration: none;
+    font: 700 14px/1.4 var(--sans);
+    background: linear-gradient(180deg, #ffe477 0%, #ffca36 52%, #f5ad1c 100%);
+    color: #21150b;
+    border: 1px solid #ffe38a;
+  }
+  #events .event-map:hover { background: linear-gradient(180deg, #fff0a6 0%, #ffda68 52%, #ffc13f 100%); }
+  #events .event-note { margin: 5px 0 0; font-size: 15px; color: #e9dcc8; }
+  #events .event-invitation { margin: 24px 0 14px; font-family: var(--serif); font-size: 28px; line-height: 1.2; color: #fff4df; }
+  #events .event-closing { margin: 0; font-size: 16px; line-height: 1.6; }
+  @media (hover: hover) {
+    #events .event-flyer-link:hover { border-color: rgba(255, 210, 90, .95); }
+  }
+  @media (max-width: 1000px) {
+    #events .event-card { grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 28px; padding: 24px; }
+    #events .event-details { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 800px) {
+    #events .event-card { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; gap: 28px; padding: 18px 18px 26px; }
+    #events .event-content { padding: 0 6px; }
+    #events .event-details { grid-template-columns: 1fr 1fr; }
+    #events .section-head { margin-bottom: 36px; }
+  }
+  @media (max-width: 560px) {
+    #events { padding: 60px 0; }
+    #events .event-card { padding: 12px 12px 22px; gap: 24px; }
+    #events .event-details { grid-template-columns: 1fr; gap: 18px; padding: 20px 0; }
+    #events h3 { font-size: 44px; }
+    #events .event-subtitle { font-size: 23px; margin-bottom: 20px; }
+    #events .event-invitation { font-size: 26px; margin-top: 20px; }
+    #events .event-map { width: 100%; text-align: center; padding: 12px 18px; }
+    #events .event-meta { gap: 8px; }
+  }
+
+  /* Fit the additional Events link in the desktop menu */
+  @media (min-width: 901px) and (max-width: 1180px) {
+    header .nav { gap: 14px; }
+    header .brand { flex: none; gap: 9px; }
+    header .brand .mark { width: 38px; height: 38px; }
+    header .brand .name strong { font-size: 14px; letter-spacing: .4px; white-space: nowrap; }
+    header .nav nav ul { gap: 0; }
+    header .nav nav a { padding: 10px 6px; font-size: 11.5px; letter-spacing: .5px; white-space: nowrap; }
+    header .nav nav a::after { left: 6px; right: 6px; }
+  }
+  #events .intro, #events .event-invitation, #events .event-closing { text-wrap: balance; }
+  @media (max-width: 560px) {
+    #events .event-host { font-size: 10.5px; letter-spacing: .6px; }
+  }
+
 </style>
 </head>
 <body>
@@ -1093,6 +1235,7 @@
       <ul>
         <li><a href="#focus">Our Focus</a></li>
         <li><a href="#welcome">Welcome</a></li>
+        <li><a href="#events">Events</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#merch">Merchandise</a></li>
         <li><a href="#connect">Connect</a></li>
@@ -1183,6 +1326,56 @@
         <blockquote>“Come unto me, all ye that labour and are heavy laden, and I will give you rest.”</blockquote>
         <cite>Matthew 11:28, KJV</cite>
       </div>
+    </div>
+  </section>
+
+  <section id="events" aria-labelledby="events-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Join Us</p>
+        <h2 class="section-title" id="events-title">Upcoming Events</h2>
+        <div class="ornament" aria-hidden="true"><span>✦</span></div>
+        <p class="intro">Let’s start the New Year right with Jesus in our life.</p>
+      </div>
+      <article class="event-card" aria-labelledby="holy-ghost-encounter-title">
+        <figure class="event-flyer">
+          <a class="event-flyer-link" href="event-holy-ghost-encounter-2027-01-16.jpg" target="_blank" rel="noopener" aria-label="View the full-size Holy Ghost Encounter flyer (opens in a new tab)">
+            <img src="event-holy-ghost-encounter-2027-01-16.jpg" width="900" height="1193" loading="lazy" alt="Flyer for Holy Ghost Encounter, hosted by Running With Christ Ministries with Evangelist Ron Lesher and Chris Mason, on January 16, 2027 at 1 PM at 403 Atlantic St, Warren, Ohio 44483">
+          </a>
+          <figcaption><a href="event-holy-ghost-encounter-2027-01-16.jpg" target="_blank" rel="noopener" aria-label="View full-size Holy Ghost Encounter flyer (opens in a new tab)">View full-size flyer</a></figcaption>
+        </figure>
+        <div class="event-content">
+          <div class="event-meta">
+            <p class="event-host">Running With Christ Ministries</p>
+            <span class="event-free">Free Event</span>
+          </div>
+          <h3 id="holy-ghost-encounter-title">Holy Ghost Encounter</h3>
+          <p class="event-subtitle">Healing and Salvation</p>
+          <dl class="event-details">
+            <div>
+              <dt>When</dt>
+              <dd><time datetime="2027-01-16T13:00:00-05:00">Saturday, January 16, 2027<br>at 1 PM</time>
+                <p class="event-note">Doors open. Come as you are.</p>
+              </dd>
+            </div>
+            <div>
+              <dt>Speakers</dt>
+              <dd>Evangelist Ron Lesher<br>and Chris Mason</dd>
+            </div>
+            <div class="event-place">
+              <dt>Where</dt>
+              <dd>
+                <div class="event-place-row">
+                  <span>403 Atlantic St, Warren, Ohio 44483</span>
+                  <a class="event-map" href="https://www.google.com/maps/search/?api=1&amp;query=403+Atlantic+St+Warren+OH+44483" target="_blank" rel="noopener" aria-label="Get directions to 403 Atlantic St, Warren, Ohio 44483 on Google Maps (opens in a new tab)">Get directions</a>
+                </div>
+              </dd>
+            </div>
+          </dl>
+          <p class="event-invitation">“Please bring someone who needs a Blessing, Salvation&nbsp;or&nbsp;Healing.”</p>
+          <p class="event-closing">This is a free event. Water and snacks will be provided.</p>
+        </div>
+      </article>
     </div>
   </section>
 
