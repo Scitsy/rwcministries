@@ -1473,6 +1473,55 @@
     #give .give-cashtag { font-size: 24px; }
   }
 
+  /* Giving by mail */
+  #give .give-mail {
+    position: relative; max-width: 1000px; margin: 24px auto 0;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px; align-items: center; padding: 40px 52px;
+    background:
+      radial-gradient(ellipse 90% 35% at 50% 0%, rgba(255, 151, 30, .11), transparent 100%),
+      linear-gradient(180deg, #13100c 0%, #09090a 100%);
+    border: 1px solid rgba(255, 195, 70, .52); border-radius: 6px;
+    box-shadow: 0 20px 45px -24px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 230, 160, .06);
+  }
+  #give .give-mail::before {
+    content: ""; position: absolute; inset: 7px;
+    border: 1px solid rgba(255, 202, 54, .17); pointer-events: none;
+  }
+  #give .give-mail > div { position: relative; min-width: 0; }
+  #give .give-mail h3 {
+    margin: 0 0 14px; font-family: var(--serif); font-size: 38px;
+    font-weight: 600; line-height: 1.15; color: #ffcf3e;
+  }
+  #give .give-mail p { margin: 0; color: #f0e5d4; }
+  #give .give-mail-details {
+    padding-left: 48px; align-self: stretch;
+    border-left: 1px solid rgba(255, 202, 54, .30);
+    display: flex; flex-direction: column; justify-content: center; gap: 24px;
+  }
+  #give .give-mail .give-mail-label {
+    margin: 0 0 6px; font-family: var(--display); font-size: 13px;
+    font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #ffca36;
+  }
+  #give .give-mail .give-mail-value, #give .give-mail address {
+    margin: 0; font-family: var(--serif); font-size: 24px; line-height: 1.25;
+    font-style: normal; color: #fff4df; overflow-wrap: break-word;
+  }
+  @media (max-width: 900px) {
+    #give .give-mail { grid-template-columns: 1fr; max-width: 600px; gap: 24px; padding: 36px 40px; text-align: center; }
+    #give .give-mail-details { padding: 24px 0 0; border-left: 0; border-top: 1px solid rgba(255, 202, 54, .30); }
+  }
+  @media (max-width: 560px) {
+    #give .give-mail { margin-top: 20px; padding: 28px 22px; gap: 22px; }
+    #give .give-mail h3 { font-size: 34px; margin-bottom: 10px; }
+    #give .give-mail p { font-size: 17px; }
+    #give .give-mail .give-mail-label { font-size: 12px; }
+    #give .give-mail .give-mail-value, #give .give-mail address { font-size: 23px; }
+  }
+  @media (max-width: 360px) {
+    #give .give-mail { padding: 28px 16px; }
+  }
+
 </style>
 </head>
 <body>
@@ -1850,7 +1899,7 @@
         <p class="kicker">Partner With Us</p>
         <h2 class="section-title" id="give-title">Support the Ministry</h2>
         <div class="ornament" aria-hidden="true"><span>✦</span></div>
-        <p class="intro">Your giving helps us share the Gospel of Jesus Christ through outreach and revival meetings. If the Lord leads you to give, you are welcome to do so through Cash App.</p>
+        <p class="intro">Your giving helps us share the Gospel of Jesus Christ through outreach and revival meetings. If the Lord leads you to give, you are welcome to give through Cash App or by mail.</p>
       </div>
       <div class="give-card">
         <div class="give-faith">
@@ -1870,6 +1919,22 @@
           </figure>
           <a class="btn btn-gold give-button" href="https://cash.app/$rwcministrys" target="_blank" rel="noopener">Give with Cash App</a>
           <p class="give-link-note">Opens Cash App in a new tab</p>
+        </div>
+      </div>
+      <div class="give-mail" role="group" aria-labelledby="give-mail-title">
+        <div>
+          <h3 id="give-mail-title">Give by Mail</h3>
+          <p>You may also send your donations and love offerings by mail. We receive every gift with gratitude.</p>
+        </div>
+        <div class="give-mail-details">
+          <div>
+            <p class="give-mail-label">Make checks payable to</p>
+            <p class="give-mail-value">Running With Christ Ministries</p>
+          </div>
+          <div>
+            <p class="give-mail-label">Mail to</p>
+            <address>Running With Christ Ministries<br>P.O. Box 412<br>Warren, Ohio 44482</address>
+          </div>
         </div>
       </div>
     </div>
