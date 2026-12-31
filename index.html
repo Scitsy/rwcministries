@@ -649,6 +649,198 @@
     html { scroll-behavior: auto; }
     * { transition: none !important; }
   }
+
+  /* Hero background: two artworks */
+  .hero {
+    isolation: isolate;
+    background: #030304;
+    padding-top: 48px;
+  }
+  .hero::before, .hero .hero-frame { display: none; }
+  .hero-background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 15% 45%, rgba(90, 40, 5, .22), transparent 55%),
+      radial-gradient(ellipse at 85% 40%, rgba(5, 25, 52, .55), transparent 60%),
+      #030304;
+    pointer-events: none;
+  }
+  .hero-background::before {
+    content: "";
+    position: absolute;
+    inset: -40px;
+    background:
+      url("banner-lion-cross.png") left center / 35% auto no-repeat,
+      url("banner-crossed-fists.png") right center / 35% auto no-repeat;
+    filter: blur(45px);
+    opacity: .22;
+  }
+  .hero-background img {
+    position: absolute;
+    top: calc(50% - 25px);
+    height: auto;
+    transform: translateY(-50%);
+    mix-blend-mode: lighten;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 3%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 3%, #000 86%, transparent 100%);
+  }
+  .hero-background .banner-lion {
+    left: max(2px, calc((100% - 1720px) / 2));
+    width: min(33.6vw, 465px);
+  }
+  .hero-background .banner-fists {
+    right: max(2px, calc((100% - 1720px) / 2));
+    width: min(34.6vw, 515px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 80%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 80%, transparent 100%);
+  }
+  .hero-background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, transparent 82%, rgba(3,3,4,.8) 100%),
+      linear-gradient(to right, transparent 0%, transparent 32%, rgba(3,3,4,.7) 35%, rgba(3,3,4,.88) 39%, rgba(3,3,4,.88) 61%, rgba(3,3,4,.7) 65%, transparent 68%, transparent 100%);
+  }
+  .hero .wrap {
+    z-index: 1;
+    width: min(510px, 32%);
+    text-align: center;
+    padding-bottom: 64px;
+    min-height: 672px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hero .cross-emblem { margin: 0 auto 14px; width: 44px; height: 53px; }
+  .hero .eyebrow { justify-content: center; white-space: nowrap; }
+  .hero .script { font-size: clamp(38px, 3.8vw, 52px); margin-bottom: 10px; }
+  .hero h1 {
+    font-size: clamp(34px, 3.35vw, 52px);
+    line-height: 1.08;
+    margin: 0 auto 22px;
+    text-wrap: balance;
+  }
+  .hero .lead { font-size: clamp(19px, 1.65vw, 23px); margin-bottom: 30px; text-wrap: balance; text-shadow: 0 1px 8px #000; }
+  .hero .buttons { justify-content: center; gap: 10px; }
+  .hero .btn { padding: 13px 16px; letter-spacing: .8px; }
+  .hero .pillars { background: rgba(3,3,4,.78); }
+
+  @media (min-width: 1600px) {
+    .hero-background .banner-lion { left: calc((100% - 1600px) / 2); }
+    .hero-background .banner-fists { right: calc((100% - 1600px) / 2); }
+    .hero-background::after {
+      background:
+        linear-gradient(to bottom, transparent 82%, rgba(3,3,4,.8) 100%),
+        radial-gradient(ellipse 330px 65% at 50% 48%, rgba(3,3,4,.9) 0%, rgba(3,3,4,.82) 65%, transparent 100%);
+    }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .hero .wrap { min-height: 610px; }
+    .hero .lead { font-size: 19px; text-wrap: balance; }
+    .hero .eyebrow::before, .hero .eyebrow::after { width: 24px; }
+    .hero .eyebrow { gap: 8px; letter-spacing: 2px; }
+    .hero .btn { padding: 12px; font-size: 12px; letter-spacing: .5px; }
+  }
+
+  @media (max-width: 1023px) {
+    .hero {
+      --lion-w: min(47.5vw, 340px);
+      --fists-w: min(52.5vw, 378px);
+      padding-top: calc(var(--lion-w) * 1.36);
+    }
+    .hero-background img {
+      top: calc(var(--lion-w) * .75);
+    }
+    .hero-background .banner-lion {
+      left: calc(50% - var(--lion-w) / 2 - var(--fists-w) / 2);
+      right: auto;
+      width: var(--lion-w);
+      transform: translateY(-50%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+    }
+    .hero-background .banner-fists {
+      left: calc(50% + var(--lion-w) / 2 - var(--fists-w) / 2);
+      right: auto;
+      width: var(--fists-w);
+      transform: translateY(-50%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+    }
+    .hero-background::after {
+      background: linear-gradient(to bottom,
+        transparent 0,
+        transparent calc(var(--lion-w) * 1.24),
+        rgba(3,3,4,.75) calc(var(--lion-w) * 1.36),
+        rgba(3,3,4,.92) calc(var(--lion-w) * 1.6),
+        rgba(3,3,4,.88) 100%);
+    }
+    .hero .wrap {
+      width: min(720px, calc(100% - 36px));
+      min-height: 0;
+      padding-bottom: 44px;
+      text-align: center;
+    }
+    .hero h1 { font-size: clamp(40px, 10vw, 56px); margin-inline: auto; }
+    .hero .lead { font-size: 22px; }
+    .hero .script { font-size: clamp(40px, 11vw, 52px); }
+    .hero .btn { padding: 13px 20px; letter-spacing: 1px; }
+  }
+  @media (max-width: 560px) {
+    .hero .cross-emblem { width: 36px; height: 43px; margin-bottom: 10px; }
+  }
+
+  /* Gold header */
+  header {
+    background: linear-gradient(180deg, #ffe477 0%, #ffca36 52%, #f5ad1c 100%);
+    color: #21150b;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .35);
+  }
+  header::after {
+    background: linear-gradient(90deg, #a9610c 0%, #e99b12 25%, #ffe69a 50%, #e99b12 75%, #a9610c 100%);
+  }
+  header .brand, header .brand .name span, header .nav nav a { color: #21150b; }
+  header .brand .mark {
+    border-color: #21150b;
+    background: rgba(33, 21, 11, .07);
+    box-shadow: inset 0 0 0 3px rgba(255, 236, 164, .55);
+  }
+  header .brand .mark path { stroke: #21150b; }
+  header .nav nav a::after { background: #21150b; }
+  header .nav nav a:hover, header .nav nav a:focus-visible {
+    color: #000;
+    background: rgba(255, 244, 196, .4);
+  }
+  header :focus-visible { outline-color: #21150b; }
+
+  @media (max-width: 900px) {
+    header .menu-btn {
+      color: #21150b;
+      border-color: rgba(33, 21, 11, .8);
+      background: rgba(255, 244, 196, .15);
+    }
+    header .menu-btn:hover, header .menu-toggle:checked ~ .menu-btn {
+      background: rgba(255, 244, 196, .4);
+    }
+    header .menu-btn .bars::before, header .menu-btn .bars::after, header .menu-btn .bars span {
+      background: #21150b;
+    }
+    header .menu-toggle:focus-visible + .menu-btn { outline-color: #21150b; }
+    header .menu-toggle:checked ~ nav ul {
+      background: linear-gradient(180deg, #f8b92a 0%, #ffca36 100%);
+      border-top-color: rgba(33, 21, 11, .35);
+      border-bottom: 3px solid #b96f0d;
+    }
+    header .menu-toggle:checked ~ nav ul a {
+      border-bottom-color: rgba(33, 21, 11, .25);
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -679,6 +871,10 @@
 
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-background">
+      <img class="banner-lion" src="banner-lion-cross.png" width="533" height="800" alt="Glowing fiery cross with Jesus in profile beside the Lion of Judah, and a person standing before a sunrise, with scripture from Revelation 5:5 and Joshua 1:9 on a black background with orange and blue sparks" fetchpriority="high">
+      <img class="banner-fists" src="banner-crossed-fists.png" width="516" height="640" alt="Running with Christ Ministries in fiery gold lettering above two crossed fists, surrounded by blue smoke on a black background" fetchpriority="high">
+    </div>
     <div class="hero-frame" aria-hidden="true"></div>
     <div class="wrap">
       <svg class="cross-emblem" viewBox="0 0 58 70" fill="none" aria-hidden="true">
